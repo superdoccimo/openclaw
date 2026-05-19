@@ -48,6 +48,9 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Diagnostic environment checks for separating Hermes config-file ownership,
   user service environment, and ambient shell variables when investigating
   shared chat-token risks
+- Research-to-artifact execution loops for turning synchronized source material
+  into tickets, NotebookLM source packs, private drafts, proposals, and
+  public-safe notes
 - Human-readable notifications, daily logs, and sanitized evidence
 
 ## Repository Layout
@@ -81,6 +84,7 @@ docs/
     21-duty-desk-ticket-bridge.md
     22-multi-pc-knowledge-sync.md
     23-hermes-backoffice-gateway-boundary.md
+    24-research-to-artifact-execution-loop.md
   ja/
     README.md
 examples/

@@ -29,3 +29,6 @@
 - Add Hermes back-office and gateway boundary guidance for avoiding shared chat ownership while using Hermes for reviews, memory, kanban, and proposals.
 - Add Hermes diagnostic environment guidance for separating config-file token
   ownership, service environment, and ambient shell false positives.
+- Add research-to-artifact execution loop guidance for turning synchronized
+  source material into tickets, NotebookLM source packs, private drafts,
+  proposals, and public-safe notes.
