@@ -103,6 +103,126 @@ requests, the dashboard should show those artifacts too:
 Otherwise the operator cannot distinguish "the lab is idle" from "the lab is
 working but invisible."
 
+## Heartbeat Evidence Parity
+
+A heartbeat and a dashboard can both be healthy while still disagreeing.
+This usually means the dashboard is not reading the same evidence surface as
+the heartbeat.
+
+Do not conclude that an agent is inactive only because the dashboard looks
+empty. First compare the evidence paths:
+
+- heartbeat state file
+- shared heartbeat memo or runbook
+- daily or research note directory
+- review file naming convention
+- operational memo paths
+- event store path
+- production-output logs, such as draft, publish, or measurement logs
+
+The dashboard should expose the same source names that the heartbeat uses.
+For a research agent, this may include shared memos, research notes, upstream
+watch notes, review notes, and public-docs work. For a content or SEO workflow,
+the dashboard should distinguish "policy configured" from "draft/publish/
+measurement artifact exists." A configured policy with zero artifacts is useful
+state, but it is not proof that the practical workflow has started.
+
+This pattern is especially important after copying a dashboard from another
+agent. A security-oriented dashboard may still be technically healthy while
+missing the research agent's actual artifacts. The fix is not more
+notifications. The fix is evidence parity: the UI and the heartbeat should read
+the same durable sources and show which sources are empty, stale, or active.
+
+Useful API-level checks:
+
+```text
+GET /api/dashboard?force=1
+```
+
+The response should make these questions easy to answer:
+
+- Which heartbeat tasks ran recently?
+- Which shared memos are currently loaded?
+- Which review file is considered current?
+- Which durable notes were detected?
+- Which output logs are configured but still empty?
+- Which upstream protocol or dependency versions were last checked?
+
+If the API returns only a small error object, check action-token handling before
+debugging the collectors. An authentication mismatch can look like an evidence
+collection failure.
+
+## Review Artifact Filename Drift
+
+Scheduled reviews can be running correctly while still producing misleading
+dashboard evidence. A common cause is a fixed output path embedded in the
+scheduler prompt:
+
+```text
+write the review to weekly-review-YYYY-MM-DD.md
+```
+
+If the date in that instruction is copied from an old setup, every later review
+can overwrite the old filename. The dashboard then shows a current review under
+an old date, and the operator may misread the integration as stale or
+misconnected.
+
+Prefer a runtime-generated artifact path. For example, let the scheduler inject
+a small context block:
+
+```text
+RUN_DATE=YYYY-MM-DD
+TARGET_FILE=research/weekly-review-YYYY-MM-DD.md
+```
+
+Then make the review prompt save to `TARGET_FILE` exactly. This keeps the
+decision text stable while letting the artifact name follow the actual run
+date.
+
+Read-only checks:
+
+```text
+cron job list
+latest weekly-review-* files sorted by mtime
+dashboard API review filename
+review heading date and execution timestamp
+```
+
+If a file named for an old date has a new mtime and a newer execution timestamp,
+fix the scheduler prompt or context script. Do not treat it as an agent
+inactivity problem.
+
+## Mode And Artifact Separation
+
+A dashboard should expose the active integration mode instead of inferring
+health from generic tool names alone.
+
+Useful modes:
+
+- `local-review`: a reviewer or scheduler writes local artifacts; messaging is
+  disabled by design, and kanban may be optional.
+- `gateway-dispatch`: the tool owns a dispatch or gateway path; messaging,
+  kanban, and outbound action health become relevant.
+- `unknown`: the configured role and observed evidence do not match.
+
+In `local-review` mode, a missing kanban CLI, disabled messaging platform, or
+empty dispatch queue is not automatically an incident. The dashboard should show
+that boundary explicitly instead of turning every optional integration into a
+red warning.
+
+Also separate operational memos from generated artifacts. For example:
+
+- runbook or operating memo, such as `HERMES_REVIEW.md`
+- generated review artifact, such as `research/weekly-review-YYYY-MM-DD.md`
+- request or proposal handoff
+- raw scheduler status
+
+Do not choose the newest Markdown file by mtime and call it the latest review.
+A recently edited runbook can mask the latest generated review, and a generated
+review saved under an old filename can make a healthy review loop look stale.
+The dashboard should show both the selected artifact path and the reason it was
+selected.
+
 ## Service Environment
 
 When running a Next.js dashboard under user systemd, keep the service environment explicit.

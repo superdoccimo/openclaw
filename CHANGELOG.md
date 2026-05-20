@@ -32,3 +32,6 @@
 - Add research-to-artifact execution loop guidance for turning synchronized
   source material into tickets, NotebookLM source packs, private drafts,
   proposals, and public-safe notes.
+- Add AG-UI heartbeat evidence parity guidance for diagnosing dashboard/heartbeat disagreement before assuming agent inactivity.
+- Add AG-UI review artifact filename drift guidance for detecting scheduled review jobs that write current output under stale filenames.
+- Add Hermes and AG-UI mode-alignment guidance for separating local-review state from future target architecture and generated artifacts.

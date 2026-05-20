@@ -89,6 +89,31 @@ The first bridge should not restart services, update packages, push code, merge
 branches, rotate credentials, expose sockets, or send trading, billing, or
 contract actions.
 
+## Current State Versus Target Architecture
+
+Research reports and design notes often describe a target architecture that is
+larger than the installed system. Do not treat every tool in the target design
+as a missing production dependency.
+
+Before marking Hermes or OpenClaw unhealthy, classify each integration:
+
+- installed and active
+- installed but intentionally disabled
+- configured as a local-only review path
+- planned or research-only
+- not part of this agent role
+
+This prevents an ideal stack from being misread as the current contract. For
+example, Hermes may be a local weekly reviewer today even if a future design
+mentions an MCP hub, browser providers, external memory, NotebookLM adapters,
+workflow automation, or direct messaging. In that state, disabled messaging or
+missing optional adapters are not failures by themselves. The real failure is a
+dashboard or heartbeat that cannot explain which mode is active.
+
+When the mode changes, update the runbook, scheduler prompt, dashboard labels,
+and evidence selectors together. Otherwise the human operator and the agent can
+both make a wrong diagnosis from technically healthy components.
+
 ## Sandbox Status Can Mislead
 
 Some CLI status commands depend on host-level process state, systemd, lock
