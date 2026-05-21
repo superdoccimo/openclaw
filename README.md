@@ -51,6 +51,9 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Research-to-artifact execution loops for turning synchronized source material
   into tickets, NotebookLM source packs, private drafts, proposals, and
   public-safe notes
+- Trust-based autonomy and helper evolution for letting trusted agents improve
+  bounded maintenance tools and private design spaces instead of becoming fixed
+  task runners
 - Human-readable notifications, daily logs, and sanitized evidence
 
 ## Repository Layout
@@ -85,6 +88,7 @@ docs/
     22-multi-pc-knowledge-sync.md
     23-hermes-backoffice-gateway-boundary.md
     24-research-to-artifact-execution-loop.md
+    25-trust-based-autonomy-and-helper-evolution.md
   ja/
     README.md
 examples/

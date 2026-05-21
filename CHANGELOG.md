@@ -35,3 +35,6 @@
 - Add AG-UI heartbeat evidence parity guidance for diagnosing dashboard/heartbeat disagreement before assuming agent inactivity.
 - Add AG-UI review artifact filename drift guidance for detecting scheduled review jobs that write current output under stale filenames.
 - Add Hermes and AG-UI mode-alignment guidance for separating local-review state from future target architecture and generated artifacts.
+- Add trust-based autonomy and helper-evolution guidance for letting trusted
+  agents improve bounded maintenance tools and private design spaces without
+  expanding production risk.

@@ -27,6 +27,7 @@ NotebookLM のような厳格な Google 系 UI は、browser automation で全�
 Hermes は OpenClaw と同じ chat gateway を奪い合うのではなく、まず review、memory、kanban、proposal、weekly review material を作る back-office として使うと境界が明確になります。OpenClaw が通知・chat を担当し、Hermes が local artifact を作り、dashboard がそれを見せる形なら、外部通知を増やさずに連携の価値を確認できます。
 この時、手元の shell に chat token が残っていると Hermes の手動 status だけが configured に見えることがあります。config file、user service environment、ambient shell environment を分けて見ると、OpenClaw と Hermes が本当に同じ gateway を奪い合っているのか、診断環境だけの false positive なのかを切り分けられます。
 研究担当が集めた資料は、assistant 側に source inbox、差分確認、ticket 化、最初の成果物、private / public 境界が定義されていないと止まります。共有 folder や drive に同期された資料を、NotebookLM source pack、private repo draft、proposal、public-safe note へ変換する research-to-artifact loop として書いておくと、agent が「何を作れば完了か」を判断しやすくなります。
+自律 agent に許可済み script を実行させるだけでは、ただの固定作業者になりやすいです。信頼して任せるなら、named helper を安全境界の内側で改善してよいこと、private repo を設計と思考の場所として使ってよいことも明文化します。agent が routine work をするだけでなく、routine work を安全でレビューしやすい形へ設計し直せることが重要です。
 
 公開版で残すべきなのは、private script や実値ではなく、判断構造です。
 watch error も同じで、通知や dashboard 表示だけで終わらせず、heartbeat が一次切り分けへ進める形を残します。
