@@ -4,6 +4,10 @@
 
 この場所は、完成したドキュメントを書くためではなく、発見を早く安全に残すための場所です。再利用できる知見になったら `docs/en/` に昇格します。
 
+## 最近のメモ
+
+- [2026-05-23 Hermes Factory review-control loop](2026-05-23-hermes-factory-review-control-loop.md)
+
 ## 書いてよいもの
 
 - 何が起きたか

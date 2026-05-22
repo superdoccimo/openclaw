@@ -38,3 +38,5 @@
 - Add trust-based autonomy and helper-evolution guidance for letting trusted
   agents improve bounded maintenance tools and private design spaces without
   expanding production risk.
+- Add Hermes factory review-control loop guidance for turning redacted OpenClaw
+  events into reviewable drafts, AG-UI decisions, and weekly context.

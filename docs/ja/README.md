@@ -32,6 +32,7 @@
 - Hermes の config file、user service environment、ambient shell environment を分けて見る診断境界
 - 研究担当の source inbox を assistant が ticket、NotebookLM source pack、private draft、proposal、public-safe note に変換する導線
 - 信頼して任せる agent が、許可済み script の実行者に留まらず、named helper や private repo を使って運用フロー自体を改善する境界
+- OpenClaw の失敗や警告を redaction 済み event として Hermes factory に送り、draft を AG-UI で review し、decision log と weekly context に残す改善工場の境界
 - 技術横断の相談役と browser 証拠、safe handoff
 - Cloudflare Tunnel や private mesh を含む access layer
 - 公開前の redaction
