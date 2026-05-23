@@ -29,6 +29,7 @@ Hermes は OpenClaw と同じ chat gateway を奪い合うのではなく、ま�
 研究担当が集めた資料は、assistant 側に source inbox、差分確認、ticket 化、最初の成果物、private / public 境界が定義されていないと止まります。共有 folder や drive に同期された資料を、NotebookLM source pack、private repo draft、proposal、public-safe note へ変換する research-to-artifact loop として書いておくと、agent が「何を作れば完了か」を判断しやすくなります。
 自律 agent に許可済み script を実行させるだけでは、ただの固定作業者になりやすいです。信頼して任せるなら、named helper を安全境界の内側で改善してよいこと、private repo を設計と思考の場所として使ってよいことも明文化します。agent が routine work をするだけでなく、routine work を安全でレビューしやすい形へ設計し直せることが重要です。
 Hermes は改善案を隠れて自動適用する係にするより、OpenClaw の失敗や警告を redaction 済み event として受け取り、skill / runbook / coding-agent request の draft を作り、AG-UI で人間が採用候補・要修正・却下を付ける review-control loop にした方が実運用で強いです。process が動いていることではなく、draft と判断ログと weekly context が見えることを完成条件にします。
+大幅 update 後は、update command と doctor だけで完了と見ない方が安全です。SecretRef、plugin pin、allowlist、gateway restart、heartbeat の短文化、peer repair、Hermes の doctor / gateway / cron を post-update convergence として分け、最後に no-op dry-run を確認します。helper が仕様変更で stale になった場合は、信頼済み agent が同じ安全境界の内側で helper を小さく修正してよいことも heartbeat に明記します。
 
 公開版で残すべきなのは、private script や実値ではなく、判断構造です。
 watch error も同じで、通知や dashboard 表示だけで終わらせず、heartbeat が一次切り分けへ進める形を残します。

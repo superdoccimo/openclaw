@@ -40,3 +40,6 @@
   expanding production risk.
 - Add Hermes factory review-control loop guidance for turning redacted OpenClaw
   events into reviewable drafts, AG-UI decisions, and weekly context.
+- Add post-update convergence and helper self-repair guidance for separating
+  update success from multi-agent operational convergence across OpenClaw and
+  Hermes.

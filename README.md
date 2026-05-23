@@ -57,6 +57,9 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Hermes factory review-control loops for turning OpenClaw failures into
   redacted events, reviewable drafts, AG-UI decisions, and weekly context
   instead of hidden autonomous edits
+- Post-update convergence and helper self-repair for separating software
+  updates from operational convergence across secrets, plugins, allowlists,
+  heartbeat size, gateway restarts, peer repair, and Hermes health
 - Human-readable notifications, daily logs, and sanitized evidence
 
 ## Repository Layout
@@ -93,6 +96,7 @@ docs/
     24-research-to-artifact-execution-loop.md
     25-trust-based-autonomy-and-helper-evolution.md
     26-hermes-factory-review-control-loop.md
+    27-post-update-convergence-and-helper-self-repair.md
   ja/
     README.md
 examples/
