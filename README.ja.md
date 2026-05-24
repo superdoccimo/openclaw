@@ -32,6 +32,7 @@ Hermes は改善案を隠れて自動適用する係にするより、OpenClaw �
 大幅 update 後は、update command と doctor だけで完了と見ない方が安全です。SecretRef、plugin pin、allowlist、gateway restart、heartbeat の短文化、peer repair、Hermes の doctor / gateway / cron を post-update convergence として分け、最後に no-op dry-run を確認します。helper が仕様変更で stale になった場合は、信頼済み agent が同じ安全境界の内側で helper を小さく修正してよいことも heartbeat に明記します。
 Headroom のような圧縮レイヤーを入れる時も同じです。圧縮ログを真実の置き換えにせず、生ログを最終証拠、Protected evidence を落とせない証拠、`raw_required` を生ログ確認フラグとして扱い、その方針を heartbeat と AG-UI dashboard の両方で見えるようにします。
 Hermes の weekly review が出ない時は、`status` の logged-in 表示だけでは足りません。cron の last run、review artifact の鮮度、同じ provider profile での live probe、auth bridge helper の idempotent な状態報告を合わせて確認します。`doctor` の Playwright Chromium 警告は browser tool 用であり、plain text の weekly review 停止原因とは分けて扱います。
+AG-UI dashboard の複数カードが同時に赤くなる時は、OpenClaw、Hermes、Codex bridge が全部壊れたと見る前に、dashboard server の cwd と子プロセス起動境界を確認します。`process.cwd failed` / `uv_cwd` は CLI 起動前の失敗であり、auth store 破損とは限りません。また、OpenClaw の表示用 status JSON から expiry が落ちる場合は、local auth profile の `expires` / `expiresAt` fallback と `runtimeAuthRoutes[].authProvider`、auth order の実運用 profile を分けて見る必要があります。
 
 公開版で残すべきなのは、private script や実値ではなく、判断構造です。
 watch error も同じで、通知や dashboard 表示だけで終わらせず、heartbeat が一次切り分けへ進める形を残します。
