@@ -49,3 +49,6 @@
 - Add Headroom log-summary evidence-boundary notes for treating compressed logs
   as indexed summaries, preserving protected evidence, using raw-log fallback,
   and keeping heartbeat policy visible in AG-UI.
+- Add Hermes review auth-drift guidance for using live provider probes, cron
+  status, review artifact freshness, and optional-tool classification when
+  scheduled reviews silently stop.

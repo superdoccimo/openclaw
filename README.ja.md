@@ -31,6 +31,7 @@ Hermes は OpenClaw と同じ chat gateway を奪い合うのではなく、ま�
 Hermes は改善案を隠れて自動適用する係にするより、OpenClaw の失敗や警告を redaction 済み event として受け取り、skill / runbook / coding-agent request の draft を作り、AG-UI で人間が採用候補・要修正・却下を付ける review-control loop にした方が実運用で強いです。process が動いていることではなく、draft と判断ログと weekly context が見えることを完成条件にします。
 大幅 update 後は、update command と doctor だけで完了と見ない方が安全です。SecretRef、plugin pin、allowlist、gateway restart、heartbeat の短文化、peer repair、Hermes の doctor / gateway / cron を post-update convergence として分け、最後に no-op dry-run を確認します。helper が仕様変更で stale になった場合は、信頼済み agent が同じ安全境界の内側で helper を小さく修正してよいことも heartbeat に明記します。
 Headroom のような圧縮レイヤーを入れる時も同じです。圧縮ログを真実の置き換えにせず、生ログを最終証拠、Protected evidence を落とせない証拠、`raw_required` を生ログ確認フラグとして扱い、その方針を heartbeat と AG-UI dashboard の両方で見えるようにします。
+Hermes の weekly review が出ない時は、`status` の logged-in 表示だけでは足りません。cron の last run、review artifact の鮮度、同じ provider profile での live probe、auth bridge helper の idempotent な状態報告を合わせて確認します。`doctor` の Playwright Chromium 警告は browser tool 用であり、plain text の weekly review 停止原因とは分けて扱います。
 
 公開版で残すべきなのは、private script や実値ではなく、判断構造です。
 watch error も同じで、通知や dashboard 表示だけで終わらせず、heartbeat が一次切り分けへ進める形を残します。

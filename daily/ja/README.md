@@ -7,6 +7,7 @@
 ## 最近のメモ
 
 - [2026-06-04 Headroomログ整理と heartbeat dashboard parity](2026-06-04-headroom-log-summary-and-heartbeat-dashboard-parity.md)
+- [2026-05-28 Hermes review auth drift](2026-05-28-hermes-review-auth-drift.md)
 - [2026-05-25 サービス移行と heartbeat の正本境界](2026-05-25-service-migration-heartbeat-boundary.md)
 - [2026-05-23 post-update convergence and helper self-repair](2026-05-23-post-update-convergence-and-helper-self-repair.md)
 - [2026-05-23 Hermes Factory review-control loop](2026-05-23-hermes-factory-review-control-loop.md)
