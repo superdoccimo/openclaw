@@ -34,7 +34,7 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Watch event follow-up loops that turn repeated failures into safe triage
 - Cross-agent consultation for technical ambiguity, browser evidence, and coding-agent handoffs
 - Event store recovery semantics that separate historical errors from unresolved alerts
-- Browser tooling and remote coding-agent boundaries for Hermes-style browser providers, Camofox-style adapters, Node alignment, and host-control safety
+- Browser tooling and remote coding-agent boundaries for Hermes-style browser providers, Camofox-style adapters, Codex app-server update paths, Playwright layer checks, Node alignment, and host-control safety
 - Proposal-only coding-agent labs for turning reviews, learning notes, and
   repeated findings into bounded Markdown proposals
 - NotebookLM source-pack handoffs for using CLI upload adapters while keeping

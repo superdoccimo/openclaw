@@ -145,6 +145,94 @@ Use the checks in
 [Node Wrapper Alignment](06-node-wrapper-alignment.md) whenever browser tooling
 is added or repaired.
 
+## Codex App Server Update Boundary
+
+Do not treat "Codex is updated" and "the Codex app server is updated" as the
+same fact.
+
+In field deployments, at least three Codex surfaces may exist on the same host:
+
+| Surface | Common location | Update owner |
+| --- | --- | --- |
+| global Codex CLI | shell `codex` or npm global package | `codex update` or npm |
+| standalone Codex app server | `~/.codex/packages/standalone/...` | Codex standalone updater / restart path |
+| OpenClaw-bundled Codex app server | `~/.openclaw/npm/node_modules/@openclaw/codex/...` | OpenClaw update path |
+
+The user-visible symptom is confusing: the shell may report a current Codex
+CLI, while an already-running app server still comes from a different package
+tree or an older embedded Codex binary.
+
+Record the process path, not only the version:
+
+```bash
+codex --version
+pgrep -af "codex.*app-server|app-server.*codex" || true
+grep -m1 '"version"' ~/.openclaw/npm/node_modules/@openclaw/codex/package.json 2>/dev/null || true
+grep -m1 '"version"' ~/.openclaw/npm/node_modules/@openclaw/codex/node_modules/@openai/codex/package.json 2>/dev/null || true
+```
+
+If the app server is launched from the OpenClaw-bundled package tree, a global
+`codex update` is not sufficient evidence that this runtime changed. Verify the
+OpenClaw update path and restart boundary separately.
+
+If both standalone and OpenClaw-bundled app servers are running, document both.
+They may serve different callers, transports, or workspaces.
+
+## Hermes Doctor And Service PATH
+
+`hermes doctor` can report different browser-tooling results depending on the
+environment that runs it.
+
+A common failure shape:
+
+```text
+operator shell:
+  Node.js not found
+
+Hermes gateway service:
+  PATH includes the Node runtime and agent-browser package
+```
+
+Before concluding that browser tooling is missing, compare the ambient shell
+with the user service definition:
+
+```bash
+command -v node npm npx || true
+systemctl --user cat hermes-gateway.service
+systemctl --user show hermes-gateway.service -p Environment -p ExecStart
+```
+
+Then run the doctor with the same PATH that the service uses. This separates a
+real missing dependency from a misleading SSH or non-login-shell environment.
+
+## Playwright Belongs To A Specific Layer
+
+Playwright is not one global capability.
+
+It may be installed for:
+
+- a crawler or scraping virtual environment
+- a Hermes `agent-browser` dependency
+- an npm project used by a dashboard or adapter
+- a standalone browser provider
+
+Do not use one successful `playwright --version` as proof that all browser
+tools are healthy. Verify the layer that Hermes, OpenClaw, or the crawler
+actually calls.
+
+Useful checks:
+
+```bash
+npx playwright --version
+find ~/.cache/ms-playwright -maxdepth 1 -mindepth 1 -type d -printf "%f\n" 2>/dev/null || true
+hermes doctor
+```
+
+If Hermes reports that Chromium is missing, installing a Python package named
+`playwright` in an unrelated virtual environment may not help. Install the
+browser engine for the environment that Hermes uses, then rerun `hermes doctor`
+from the service-equivalent environment.
+
 ## Remote Coding-Agent Host Controls
 
 A remote coding agent should be treated as an operator on the host, not as a
@@ -202,6 +290,11 @@ Keep the boundary explicit:
 - browser tools gather evidence first
 - browser providers and remote desktop tools are different layers
 - OpenClaw agents separate execution status from safety status
+- Codex CLI updates, standalone app-server updates, and OpenClaw-bundled
+  app-server updates are separate evidence paths
+- Hermes doctor should be evaluated against the service PATH, not only the
+  operator's SSH shell
+- Playwright must be verified in the layer that consumes it
 - coding agents receive narrow implementation requests
 - host-control commands require explicit approval and an audit note
 - Node runtime alignment is verified after browser tooling is added

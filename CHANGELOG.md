@@ -43,3 +43,6 @@
 - Add post-update convergence and helper self-repair guidance for separating
   update success from multi-agent operational convergence across OpenClaw and
   Hermes.
+- Add Codex app-server and Playwright layer-boundary guidance for separating
+  global Codex CLI updates, standalone app servers, OpenClaw-bundled app
+  servers, Hermes service PATH checks, and browser-engine installation.
