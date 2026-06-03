@@ -46,3 +46,6 @@
 - Add Codex app-server and Playwright layer-boundary guidance for separating
   global Codex CLI updates, standalone app servers, OpenClaw-bundled app
   servers, Hermes service PATH checks, and browser-engine installation.
+- Add Headroom log-summary evidence-boundary notes for treating compressed logs
+  as indexed summaries, preserving protected evidence, using raw-log fallback,
+  and keeping heartbeat policy visible in AG-UI.
