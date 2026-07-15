@@ -60,6 +60,9 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Post-update convergence and helper self-repair for separating software
   updates from operational convergence across secrets, plugins, allowlists,
   heartbeat size, gateway restarts, peer repair, and Hermes health
+- Hostile-input and reverse-proxy escalation boundaries for separating
+  untrusted evidence from authority, requiring manual workflow-taint review,
+  and capturing redacted defensive evidence
 - Human-readable notifications, daily logs, and sanitized evidence
 
 ## Repository Layout
@@ -97,6 +100,7 @@ docs/
     25-trust-based-autonomy-and-helper-evolution.md
     26-hermes-factory-review-control-loop.md
     27-post-update-convergence-and-helper-self-repair.md
+    28-hostile-input-and-revproxy-escalation.md
   ja/
     README.md
 examples/
