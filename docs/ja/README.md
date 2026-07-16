@@ -34,6 +34,7 @@
 - 信頼して任せる agent が、許可済み script の実行者に留まらず、named helper や private repo を使って運用フロー自体を改善する境界
 - OpenClaw の失敗や警告を redaction 済み event として Hermes factory に送り、draft を AG-UI で review し、decision log と weekly context に残す改善工場の境界
 - 大幅 update 後に update / doctor だけで終わらせず、config、SecretRef、plugin pin、allowlist、gateway restart、heartbeat、Hermes health を post-update convergence として収束させる境界
+- Hermes weekly review が出ない時に、`status` だけではなく cron last run、review artifact、live provider probe、auth bridge helper の状態を合わせて見る診断境界
 - 技術横断の相談役と browser 証拠、safe handoff
 - Cloudflare Tunnel や private mesh を含む access layer
 - 公開前の redaction

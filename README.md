@@ -63,6 +63,8 @@ Japanese summaries and operation notes are available in [README.ja.md](README.ja
 - Hostile-input and reverse-proxy escalation boundaries for separating
   untrusted evidence from authority, requiring manual workflow-taint review,
   and capturing redacted defensive evidence
+- Hermes review auth drift and live-probe checks for catching stale provider
+  credential pools when status and doctor output are not enough evidence
 - Human-readable notifications, daily logs, and sanitized evidence
 
 ## Repository Layout
@@ -101,6 +103,7 @@ docs/
     26-hermes-factory-review-control-loop.md
     27-post-update-convergence-and-helper-self-repair.md
     28-hostile-input-and-revproxy-escalation.md
+    29-hermes-review-auth-drift-and-live-probes.md
   ja/
     README.md
 examples/
