@@ -11,6 +11,8 @@ When the visible symptom is "OpenClaw is not responding", the actual cause may b
 - Discord / Telegram / LINE permissions or history access are broken
 - a systemd service uses a different PATH than the interactive shell
 - the dashboard is repeatedly running expensive checks
+- the dashboard server is launching CLIs from a removed or stale working
+  directory
 - a wrapper is pinned to an old Node or OpenClaw CLI
 - tunnel, reverse proxy, or private mesh access is down
 - heartbeat executed, but safety was not actually assessed
